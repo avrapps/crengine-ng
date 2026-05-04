@@ -1,28 +1,23 @@
 cmake_minimum_required(VERSION 3.14)
-project(crengine-ng)
-
+project(crengine-ng VERSION 0.9.13 DESCRIPTION "Cross-platform library for implementing e-book readers" LANGUAGES C CXX)
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake/modules/")
 
 include(CheckIncludeFile)
 include(CheckSymbolExists)
 
-#  VERSION_DEV_A/CODE description:
+#  MY_VERSION_DEV_A/CODE description:
 # alphaX - 0X; beta X - 1X; rcX - 2X; releaseX - 3X (or empty)
-set(VERSION_MAJOR 0)
-set(VERSION_MINOR 9)
-set(VERSION_PATCH 13)
-set(VERSION_DEV_A "")
-set(VERSION_DEV_CODE 30)
-set(VERSION "${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}")
-if (VERSION_DEV_A)
-    set(VERSION "${VERSION}-${VERSION_DEV_A}")
+set(MY_VERSION_DEV_A "")
+set(MY_VERSION_DEV_CODE 30)
+set(MY_PROJECT_VERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}")
+if (MY_VERSION_DEV_A)
+    set(MY_PROJECT_VERSION "${MY_PROJECT_VERSION}-${MY_VERSION_DEV_A}")
 endif()
-set(PACKAGE_VERSION ${VERSION})
 # Set shared library API version
 # Increase if API is changed
 set(LIB_API_VERSION 7)
 # for windows rc file
-set(PRODUCTVERSION_V "${VERSION_MAJOR},${VERSION_MINOR},${VERSION_PATCH},${VERSION_DEV_CODE}")
+set(PRODUCTVERSION_V "${PROJECT_VERSION_MAJOR},${PROJECT_VERSION_MINOR},${PROJECT_VERSION_PATCH},${MY_VERSION_DEV_CODE}")
 set(FILEVERSION_V ${PRODUCTVERSION_V})
 
 option(CRE_BUILD_SHARED "Building crengine-ng as a shared library" ON)
@@ -109,6 +104,13 @@ set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -DNDEBUG=1")
 set(CMAKE_C_FLAGS_RELWITHDEBINFO   "${CMAKE_C_FLAGS_RELWITHDEBINFO}   -DNDEBUG=1 -UDEBUG")
 set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -DNDEBUG=1 -UDEBUG")
 
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
     # Force to always compile with W4
     if(CMAKE_CXX_FLAGS MATCHES "/W[0-4]")
@@ -118,12 +120,12 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
     endif()
 elseif (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     # Update if necessary
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=c11 -fPIC -Wall -pedantic -Wno-comment -fomit-frame-pointer")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -fPIC -Wall -pedantic -Wno-comment -Wno-reorder -fomit-frame-pointer")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC -Wall -pedantic -Wno-comment -fomit-frame-pointer")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC -Wall -pedantic -Wno-comment -Wno-reorder -fomit-frame-pointer")
 elseif (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     # Update if necessary
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=c11 -fPIC -Wall -pedantic -Wno-comment -fomit-frame-pointer")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -fPIC -Wall -pedantic -Wno-comment -Wno-reorder -fomit-frame-pointer")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC -Wall -pedantic -Wno-comment -fomit-frame-pointer")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC -Wall -pedantic -Wno-comment -Wno-reorder -fomit-frame-pointer")
 endif()
 
 if (CMAKE_PREFIX_PATH)

@@ -208,7 +208,7 @@ set(cre_install_libs)
 if (CRE_BUILD_SHARED)
     add_library(crengine-ng SHARED ${CRENGINE_NG_SOURCES} ${CRENGINE_NG_RC_SOURCES})
     set_target_properties(crengine-ng PROPERTIES OUTPUT_NAME crengine-ng)
-    set_target_properties(crengine-ng PROPERTIES VERSION ${VERSION})
+    set_target_properties(crengine-ng PROPERTIES VERSION ${MY_PROJECT_VERSION})
     set_target_properties(crengine-ng PROPERTIES SOVERSION ${LIB_API_VERSION})
     target_compile_definitions(crengine-ng PUBLIC ${PUBLIC_COMPILE_DEFINITIONS} PRIVATE ${PRIVATE_COMPILE_DEFINITIONS})
     target_include_directories(crengine-ng PRIVATE ${PRIVATE_INCLUDE_DIRECTORIES})
@@ -272,7 +272,7 @@ else()
 endif()
 set(CMAKE_INSTALL_DIR ${DEF_CMAKE_INSTALL_DIR} CACHE PATH "Installation directory for CMake files")
 
-set(CRE_NG_VERSION ${VERSION})
+set(CRE_NG_VERSION ${MY_PROJECT_VERSION})
 set(CRE_NG_DATADIR ${CMAKE_INSTALL_PREFIX}/${DATA_INSTALL_DIR}/)
 configure_file(crengine-ng-config.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/crengine-ng-config.h)
 
@@ -320,7 +320,7 @@ if(NOT SKIP_INSTALL_LIBRARIES AND NOT SKIP_INSTALL_ALL)
         PATH_VARS INCLUDE_INSTALL_DIR DATA_INSTALL_DIR)
     write_basic_package_version_file(
         ${CMAKE_CURRENT_BINARY_DIR}/crengine-ng-config-version.cmake
-        VERSION ${VERSION}
+        VERSION ${MY_PROJECT_VERSION}
         COMPATIBILITY SameMajorVersion)
 
     install(

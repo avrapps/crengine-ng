@@ -5,7 +5,7 @@ includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
 
 Name: crengine-ng
 Description: Lightweight library designed to implement text viewers and e-book readers.
-Version: @VERSION@
+Version: @MY_PROJECT_VERSION@
 Requires:
 Requires.private: @PKG_CONFIG_REQUIRED_PRIVATE@
 Libs: -L${libdir} -lcrengine-ng
