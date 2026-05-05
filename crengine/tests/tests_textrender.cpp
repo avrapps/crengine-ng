@@ -1,6 +1,6 @@
 /***************************************************************************
  *   crengine-ng, unit testing                                             *
- *   Copyright (C) 2022-2025 Aleksey Chernov <valexlin@gmail.com>          *
+ *   Copyright (C) 2022-2026 Aleksey Chernov <valexlin@gmail.com>          *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or         *
  *   modify it under the terms of the GNU General Public License           *
@@ -233,6 +233,10 @@ TEST_F(TextRenderTests, RenderTestsAntialiasingRGB) {
     ASSERT_FALSE(refDrawBuf1.isNull());
     LVDrawBufRef refDrawBuf2 = s_loadRefImage(RENDER_REFERENCE_DIR "antialiasing/03-hinting-no,shaping-simple,aa-rgb-hm.png");
     ASSERT_FALSE(refDrawBuf2.isNull());
+    // FreeType 2.14's ClearType subpixel LCD antialiasing produces a slightly different image
+    // Harmony LCD subpixel antialiasing remains unchanged in FreeType 2.14
+    LVDrawBufRef refDrawBuf3 = s_loadRefImage(RENDER_REFERENCE_DIR "antialiasing/03-hinting-no,shaping-simple,aa-rgb-ft214-ct.png");
+    ASSERT_FALSE(refDrawBuf3.isNull());
 
     // FreeType can be compiled with either ClearType LCD subpixel antialiasing
     // or Harmony LCD subpixel antialiasing.
@@ -243,12 +247,18 @@ TEST_F(TextRenderTests, RenderTestsAntialiasingRGB) {
     ASSERT_FALSE(diffBuf1.isNull());
     LVDrawBufRef diffBuf2 = crengine_ng::unittesting::calcDrawBufDiff(image->getDrawBufRef(), refDrawBuf2);
     ASSERT_FALSE(diffBuf2.isNull());
+    LVDrawBufRef diffBuf3 = crengine_ng::unittesting::calcDrawBufDiff(image->getDrawBufRef(), refDrawBuf3);
+    ASSERT_FALSE(diffBuf3.isNull());
     // To save diff drawbuff use crengine_ng::unittesting::saveToBMP() function:
-    //crengine_ng::unittesting::saveToBMP("03-hinting-no,shaping-simple,aa-rgb-diff.bmp", diffBuf1.get());
+    //crengine_ng::unittesting::saveToBMP("03-hinting-no,shaping-simple,aa-rgb-diff1.bmp", diffBuf1);
+    //crengine_ng::unittesting::saveToBMP("03-hinting-no,shaping-simple,aa-rgb-diff2.bmp", diffBuf2);
+    //crengine_ng::unittesting::saveToBMP("03-hinting-no,shaping-simple,aa-rgb-diff3.bmp", diffBuf3);
 
     // Validate diff drawbuf
-    EXPECT_TRUE(crengine_ng::unittesting::validateDrawBufDiff(diffBuf1, MAX_COLOR_DEVI, MAX_TOLERANCE_POINTS_COUNT, MAX_ERRORS_POINTS_COUNT) ||
-                crengine_ng::unittesting::validateDrawBufDiff(diffBuf2, MAX_COLOR_DEVI, MAX_TOLERANCE_POINTS_COUNT, MAX_ERRORS_POINTS_COUNT));
+    bool diff1res = crengine_ng::unittesting::validateDrawBufDiff(diffBuf1, MAX_COLOR_DEVI, MAX_TOLERANCE_POINTS_COUNT, MAX_ERRORS_POINTS_COUNT);
+    bool diff2res = crengine_ng::unittesting::validateDrawBufDiff(diffBuf2, MAX_COLOR_DEVI, MAX_TOLERANCE_POINTS_COUNT, MAX_ERRORS_POINTS_COUNT);
+    bool diff3res = crengine_ng::unittesting::validateDrawBufDiff(diffBuf3, MAX_COLOR_DEVI, MAX_TOLERANCE_POINTS_COUNT, MAX_ERRORS_POINTS_COUNT);
+    EXPECT_TRUE(diff1res || diff2res || diff3res);
 
     CRLog::info("Finished RenderTestsAntialiasingRGB");
     CRLog::info("===================================");
