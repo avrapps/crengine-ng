@@ -1,8 +1,8 @@
-#!/bin/sh
+#!/bin/bash
 
 ###########################################################################
 #   crengine-ng, script to format sources using `clang-format`            #
-#   Copyright (C) 2022 Aleksey Chernov <valexlin@gmail.com>               #
+#   Copyright (C) 2022,2023,2026 Aleksey Chernov <valexlin@gmail.com>     #
 #                                                                         #
 #   This program is free software; you can redistribute it and/or         #
 #   modify it under the terms of the GNU General Public License           #
@@ -69,6 +69,11 @@ do_file_with_exc()
 check_clang_format_executable() {
     local cf_ver_out=`${CLANG_FORMAT_EXE} --version 2>/dev/null`
     local cf_ver=`echo ${cf_ver_out} | grep '^clang-format version ' | sed -e 's/^clang-format\ version\ \(.*\)$/\1/'`
+    if [ "x${cf_ver}" = "x" ]
+    then
+        # Other variant
+        cf_ver=`echo ${cf_ver_out} | grep 'clang-format version ' | sed -e 's/^.*\ clang-format\ version\ \(.*\)$/\1/'`
+    fi
     if [ "x${cf_ver}" = "x" ]
     then
         echo "Failed to parse clang-format version string!"

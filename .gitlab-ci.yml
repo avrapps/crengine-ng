@@ -8,13 +8,9 @@
 variables:
   DEPLOY_PATH: /tmp/crengine-ng-image/
   BUILD_WORKDIR: /tmp/crengine-ng-build/
-  BUILD_WORKDIR_LIBUNIBREAK: /tmp/crengine-ng-build/unibreak
-  LIBUNIBREAK_PKGURL: https://github.com/adah1972/libunibreak/releases/download/libunibreak_6_1/libunibreak-6.1.tar.gz
-  LIBUNIBREAK_PKG: libunibreak-6.1.tar.gz
-  LIBUNIBREAK_SRCDIR: libunibreak-6.1
 
 default:
-  image: ubuntu:24.04
+  image: ubuntu:26.04
 
 stages:
   - test
@@ -31,7 +27,7 @@ style-check-diff:
     # install required tools
     - export DEBIAN_FRONTEND=noninteractive
     - apt update
-    - apt install -qq -y git clang-format
+    - apt install -qq -y git clang-format-18
   script:
     - .ci/run-style-check-diff.sh
 
@@ -41,22 +37,13 @@ unittests-ubuntu-debug-asan:
     # install required tools & libraries
     - export DEBIAN_FRONTEND=noninteractive
     - apt update
-    - apt install -qq -y build-essential zip cmake curl pkg-config zlib1g-dev libpng-dev libjpeg-dev libwebp-dev libjxl-dev libfreetype6-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libzstd-dev libutf8proc-dev
+    - apt install -qq -y build-essential zip cmake curl pkg-config zlib1g-dev libpng-dev libjpeg-dev libwebp-dev libjxl-dev libfreetype6-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libzstd-dev libutf8proc-dev libunibreak-dev
   script:
     - mkdir -p $BUILD_WORKDIR/debug
-    # build libunibreak (Ubuntu has a very old version installed)
-    - mkdir -p $BUILD_WORKDIR_LIBUNIBREAK
-    - cd $BUILD_WORKDIR_LIBUNIBREAK
-    - curl -f -L $LIBUNIBREAK_PKGURL -o $LIBUNIBREAK_PKG
-    - tar -xzf $LIBUNIBREAK_PKG
-    - cd $LIBUNIBREAK_SRCDIR
-    - ./configure --prefix=$DEPLOY_PATH --enable-static --disable-shared
-    - make -j`nproc`
-    - make install
     # build crengine-ng
     - cd $BUILD_WORKDIR/debug
-    - cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$DEPLOY_PATH -DCRE_BUILD_SHARED=OFF -DCRE_BUILD_STATIC=ON -DWITH_LIBPNG=ON -DWITH_LIBJPEG=ON -DWITH_LIBWEBP=ON -DWITH_LIBXJL=ON -DWITH_FREETYPE=ON -DWITH_HARFBUZZ=ON -DWITH_LIBUNIBREAK=ON -DWITH_FRIBIDI=ON -DWITH_ZSTD=ON -DWITH_UTF8PROC=ON -DUSE_SHASUM=ON -DUSE_CMARK_GFM=OFF -DUSE_MD4C=ON -DENABLE_UNITTESTING=ON -DADD_DEBUG_EXTRA_OPTS=ON $CI_PROJECT_DIR
-    - cmake --build . --parallel
+    - cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$DEPLOY_PATH -DCRE_BUILD_SHARED=OFF -DCRE_BUILD_STATIC=ON -DWITH_LIBPNG=ON -DWITH_LIBJPEG=ON -DWITH_LIBWEBP=ON -DWITH_LIBJXL=ON -DWITH_FREETYPE=ON -DWITH_HARFBUZZ=ON -DWITH_LIBUNIBREAK=ON -DWITH_FRIBIDI=ON -DWITH_ZSTD=ON -DWITH_UTF8PROC=ON -DUSE_SHASUM=ON -DUSE_CMARK_GFM=OFF -DUSE_MD4C=ON -DENABLE_UNITTESTING=ON -DADD_DEBUG_EXTRA_OPTS=ON $CI_PROJECT_DIR
+    - cmake --build . --parallel `nproc`
     - cd crengine/tests
     - ./unittests --gtest_output="xml:$CI_PROJECT_DIR/report.xml"
     #- ctest --output-junit $CI_PROJECT_DIR/report.xml
@@ -71,22 +58,13 @@ unittests-ubuntu-release:
     # install required tools & libraries
     - export DEBIAN_FRONTEND=noninteractive
     - apt update
-    - apt install -qq -y build-essential zip cmake curl pkg-config zlib1g-dev libpng-dev libjpeg-dev libwebp-dev libjxl-dev libfreetype6-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libzstd-dev libutf8proc-dev
+    - apt install -qq -y build-essential zip cmake curl pkg-config zlib1g-dev libpng-dev libjpeg-dev libwebp-dev libjxl-dev libfreetype6-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libzstd-dev libutf8proc-dev libunibreak-dev
   script:
     - mkdir -p $BUILD_WORKDIR/release
-    # build libunibreak (Ubuntu has a very old version installed)
-    - mkdir -p $BUILD_WORKDIR_LIBUNIBREAK
-    - cd $BUILD_WORKDIR_LIBUNIBREAK
-    - curl -f -L $LIBUNIBREAK_PKGURL -o $LIBUNIBREAK_PKG
-    - tar -xzf $LIBUNIBREAK_PKG
-    - cd $LIBUNIBREAK_SRCDIR
-    - ./configure --prefix=$DEPLOY_PATH --enable-static --disable-shared
-    - make -j`nproc`
-    - make install
     # build crengine-ng
     - cd $BUILD_WORKDIR/release
-    - cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$DEPLOY_PATH -DCRE_BUILD_SHARED=OFF -DCRE_BUILD_STATIC=ON -DWITH_LIBPNG=ON -DWITH_LIBJPEG=ON -DWITH_LIBWEBP=ON -DWITH_LIBXJL=ON -DWITH_FREETYPE=ON -DWITH_HARFBUZZ=ON -DWITH_LIBUNIBREAK=ON -DWITH_FRIBIDI=ON -DWITH_ZSTD=ON -DWITH_UTF8PROC=ON -DUSE_SHASUM=ON -DUSE_CMARK_GFM=OFF -DUSE_MD4C=ON -DENABLE_UNITTESTING=ON $CI_PROJECT_DIR
-    - cmake --build . --parallel
+    - cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$DEPLOY_PATH -DCRE_BUILD_SHARED=OFF -DCRE_BUILD_STATIC=ON -DWITH_LIBPNG=ON -DWITH_LIBJPEG=ON -DWITH_LIBWEBP=ON -DWITH_LIBJXL=ON -DWITH_FREETYPE=ON -DWITH_HARFBUZZ=ON -DWITH_LIBUNIBREAK=ON -DWITH_FRIBIDI=ON -DWITH_ZSTD=ON -DWITH_UTF8PROC=ON -DUSE_SHASUM=ON -DUSE_CMARK_GFM=OFF -DUSE_MD4C=ON -DENABLE_UNITTESTING=ON $CI_PROJECT_DIR
+    - cmake --build . --parallel `nproc`
     - cd crengine/tests
     - ./unittests --gtest_output="xml:$CI_PROJECT_DIR/report.xml"
     #- ctest --output-junit $CI_PROJECT_DIR/report.xml

@@ -60,7 +60,7 @@ echo "newest_common_ancestor_sha=${newest_common_ancestor_sha}"
 
 echo "The lines below should be interpreted as a patch, but if this inscription is the last one, there is no patch."
 echo ""
-git diff -U0 --no-color ${newest_common_ancestor_sha}..${CI_COMMIT_SHA} -- ${ALLOWED_CLANG_FORMAT_DIRS} | .ci/clang-format-diff.py -binary "clang-format" -p1
+git diff -U0 --no-color ${newest_common_ancestor_sha}..${CI_COMMIT_SHA} -- ${ALLOWED_CLANG_FORMAT_DIRS} | .ci/clang-format-diff.py -binary "clang-format-18" -p1
 exit_status=$?
 
 # The style check is not infallible.

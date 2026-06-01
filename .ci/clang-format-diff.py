@@ -63,7 +63,7 @@ def main():
                       'fallback in case clang-format is invoked with'
                       '-style=file, but can not find the .clang-format'
                       'file to use.')
-  parser.add_argument('-binary', default='clang-format-14',
+  parser.add_argument('-binary', default='clang-format-18',
                       help='location of binary to use for clang-format')
   args = parser.parse_args()
 
