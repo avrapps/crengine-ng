@@ -20,7 +20,7 @@
 
 // lvfonttest.cpp
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "lvfonttest.h"
 
 void DrawBuf2DC(CDC & dc, int x, int y, draw_buf_t * buf, COLORREF * palette, int scale )
@@ -51,7 +51,7 @@ void DrawBuf2DC(CDC & dc, int x, int y, draw_buf_t * buf, COLORREF * palette, in
    m_drawdc.CreateCompatibleDC(NULL);
    m_drawdc.SelectObject(&m_drawbmp);
 
-    
+
    int pixelsPerByte = (8 / buf->bitsPerPixel);
    int mask = (1<<buf->bitsPerPixel) - 1;
    for (int yy=0; yy<buf->height; yy++)

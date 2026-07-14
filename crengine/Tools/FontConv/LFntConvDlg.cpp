@@ -21,7 +21,7 @@
 // LFntConvDlg.cpp : implementation file
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "LFntConv.h"
 #include "LFntConvDlg.h"
 #include "../../include/crengine.h"
@@ -201,9 +201,9 @@ BOOL CLFntConvDlg::OnInitDialog()
 	m_cbCyrillic.SetCheck(TRUE);
 	m_cbLatin.SetCheck(TRUE);
 	m_edCopyright.SetWindowText( "unknown" );
-	
+
 	// TODO: Add extra initialization here
-	
+
 	return TRUE;  // return TRUE  unless you set the focus to a control
 }
 
@@ -224,7 +224,7 @@ void CLFntConvDlg::OnSysCommand(UINT nID, LPARAM lParam)
 //  to draw the icon.  For MFC applications using the document/view model,
 //  this is automatically done for you by the framework.
 
-void CLFntConvDlg::OnPaint() 
+void CLFntConvDlg::OnPaint()
 {
 	if (IsIconic())
 	{
@@ -308,7 +308,7 @@ void CLFntConvDlg::FormatSampleText()
         return;
     m_frmtext->AddSourceLine( L"Centered paragraph!",
         0, font, LTEXT_FLAG_OWNTEXT|LTEXT_ALIGN_CENTER, 16, 0, NULL );
-    m_frmtext->AddSourceLine( L"Russian: " 
+    m_frmtext->AddSourceLine( L"Russian: "
         L"\x042D\x0442\x043E \x0442\x0435\x043A\x0441\x0442 \x043D\x0430 "
         L"\x0440\x0443\x0441" SH L"\x0441\x043A\x043E\x043C \x044F\x0437\x044B" SH L"\x043A\x0435. ",
         0, font, LTEXT_FLAG_OWNTEXT|LTEXT_ALIGN_WIDTH, 16, 40, NULL );
@@ -325,7 +325,7 @@ void CLFntConvDlg::FormatSampleText()
 }
 
 
-void CLFntConvDlg::OnBtnChooseFont() 
+void CLFntConvDlg::OnBtnChooseFont()
 {
 	// TODO: Add your control notification handler code here
    CFontDialog dlg(NULL, CF_TTONLY|CF_SCREENFONTS, NULL, this );

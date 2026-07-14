@@ -21,7 +21,7 @@
 // LFntConv.cpp : Defines the class behaviors for the application.
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "LFntConv.h"
 #include "LFntConvDlg.h"
 
