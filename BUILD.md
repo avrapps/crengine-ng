@@ -134,6 +134,14 @@ cmake --build . --parallel
 
 This produces `build-macos/crengine/libcrengine-ng.a`.
 
+> **libunibreak 7+ (current Homebrew)** no longer ships `linebreakdef.h` or exports
+> `lb_init_break_context` / `lb_get_char_class`, which CREngine uses. Build against libunibreak
+> 6.1 instead: the iOS build fetches it to `build-ios-arm64/_deps/libunibreak-src` (or clone
+> `https://github.com/adah1972/libunibreak`, tag `libunibreak_6_1`). In Step 1 add
+> `-DCMAKE_C_FLAGS="-I/opt/homebrew/include -I<unibreak>/src" -DCMAKE_CXX_FLAGS="<same>"`, and
+> in Step 2 pass `-DUNIBREAK_SRC_DIR=<unibreak>` so it is compiled into the JNI library. CMake's
+> `FindJNI` also needs a full JDK (`JAVA_HOME`); Android Studio's bundled JBR has no headers.
+
 ### Step 2: Build JNI Shared Library
 
 ```bash
